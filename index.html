@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JeyScripts | Unlock Center</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Poppins',sans-serif;
+color:#fff;
+min-height:100vh;
+background:radial-gradient(circle at top,#b91c1c 0%,#450a0a 45%,#0a0a0a 75%);
+}
+.overlay{
+width:100%;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+.container{
+width:95%;
+max-width:480px;
+background:rgba(15,15,15,.96);
+border:1px solid rgba(248,113,113,.4);
+border-radius:28px;
+padding:32px 28px;
+text-align:center;
+box-shadow:0 0 50px rgba(248,113,113,.45);
+}
+.logoText{
+font-size:36px;
+font-weight:800;
+background:linear-gradient(90deg,#fca5a5,#f87171);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:8px;
+}
+h1{
+font-size:32px;
+margin:12px 0 6px;
+color:#fecaca;
+}
+.subtitle{
+color:#fda4af;
+margin-bottom:24px;
+font-size:15px;
+}
+.bar{
+width:100%;
+height:20px;
+background:#1f1f1f;
+border-radius:999px;
+overflow:hidden;
+}
+.fill{
+width:0%;
+height:100%;
+background:linear-gradient(90deg,#ef4444,#f87171);
+transition:.5s;
+}
+#counter{
+margin-top:10px;
+font-weight:600;
+color:#fda4af;
+}
+button{
+width:100%;
+min-height:56px;
+margin-top:12px;
+padding:16px;
+border:none;
+border-radius:16px;
+background:linear-gradient(135deg,#b91c1c,#ef4444);
+color:white;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+}
+button.completed{
+background:linear-gradient(135deg,#450a0a,#7f1d1d);
+}
+.hidden{
+display:none;
+}
+#getScript{
+display:none;
+margin-top:20px;
+}
+.script-container{
+display:none;
+margin-top:24px;
+position:relative;
+}
+#scriptArea{
+width:100%;
+height:210px;
+background:#111;
+color:#fecaca;
+border:1px solid #f87171;
+border-radius:16px;
+padding:16px;
+font-family:monospace;
+resize:none;
+}
+.spinner{
+display:inline-block;
+width:20px;
+height:20px;
+border:3px solid rgba(255,255,255,.3);
+border-top-color:#fff;
+border-radius:50%;
+animation:spin .8s linear infinite;
+}
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+</style>
+</head>
+<body>
+
+<div class="overlay">
+<div class="container">
+
+<div id="loading">
+<div class="logoText">JEYSCRIPTS</div>
+<div style="font-size:26px;font-weight:700;margin:20px 0 8px;color:#fda4af">
+Loading...
+</div>
+<div style="color:#fda4af">Please wait</div>
+</div>
+
+<div id="main" class="hidden">
+
+<div class="logoText">JEYSCRIPTS</div>
+<h1>Unlock Script</h1>
+<p class="subtitle">Complete tasks to unlock the script</p>
+
+<div class="progress">
+<div class="bar">
+<div class="fill" id="fill"></div>
+</div>
+<p id="counter">0 / 2 Completed</p>
+</div>
+
+<button id="subBtn" onclick="subscribeTask()">
+Subscribe Channel
+</button>
+
+<button id="likeBtn" onclick="likeTask()">
+Like Video
+</button>
+
+<div id="getScript">
+<button onclick="showScript()">Unlock Script</button>
+</div>
+
+<div class="script-container" id="scriptContainer">
+<textarea id="scriptArea" readonly>
+loadstring(game:HttpGet("https://rawscripts.net/raw/Survive-the-Apocalypse-STA-ZHUB-SCRIPT-236052"))()
+</textarea>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+const CHANNEL_LINK =
+"https://youtube.com/@jeyscripts?si=qatbtuQ1IRr4cdjL";
+
+const VIDEO_LINK =
+"https://youtu.be/Phj5Eftv9cs?si=Qo4aly6I77E2mDAQ";
+
+let completed = 0;
+let subscribed = false;
+let liked = false;
+
+setTimeout(() => {
+document.getElementById("loading").style.display = "none";
+document.getElementById("main").classList.remove("hidden");
+}, 2200);
+
+function updateProgress() {
+document.getElementById("counter").innerText =
+completed + " / 2 Completed";
+
+document.getElementById("fill").style.width =
+(completed / 2 * 100) + "%";
+
+if(completed >= 2){
+document.getElementById("getScript").style.display = "block";
+}
+}
+
+function subscribeTask(){
+if(subscribed) return;
+
+const btn = document.getElementById("subBtn");
+
+window.open(CHANNEL_LINK,"_blank");
+
+btn.innerHTML='<span class="spinner"></span>';
+btn.disabled=true;
+
+setTimeout(() => {
+subscribed=true;
+completed++;
+btn.innerHTML="✓ Subscribed";
+btn.classList.add("completed");
+updateProgress();
+},1200);
+}
+
+function likeTask(){
+if(liked) return;
+
+const btn = document.getElementById("likeBtn");
+
+window.open(VIDEO_LINK,"_blank");
+
+btn.innerHTML='<span class="spinner"></span>';
+btn.disabled=true;
+
+setTimeout(() => {
+liked=true;
+completed++;
+btn.innerHTML="✓ Liked";
+btn.classList.add("completed");
+updateProgress();
+},1200);
+}
+
+function showScript(){
+document.getElementById("getScript").style.display="none";
+document.getElementById("scriptContainer").style.display="block";
+}
+</script>
+
+</body>
+</html>
